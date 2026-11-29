@@ -146,7 +146,7 @@ h2 { margin: 0; font-size: clamp(2.35rem, 4.4vw, 4.15rem); line-height: 1.04; le
 .comparison-card { display: grid; grid-template-columns: 1fr 42px 1fr; align-items: stretch; padding: 22px; border-radius: 28px; background: var(--navy); box-shadow: var(--shadow); }
 .compare-panel { padding: 20px; border-radius: 18px; background: rgba(255,255,255,.06); }
 .compare-panel > span { display: inline-block; color: var(--teal); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.compare-panel svg { display: block; margin: 10px 0 -2px; }
+.compare-panel .comparison-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 12px; margin: 14px 0; }
 .compare-panel p { color: #b8cbd1; font-size: .78rem; margin: 0; }
 .compare-divider { display: grid; place-items: center; color: var(--teal); font-size: 1.4rem; font-weight: 800; }
 
