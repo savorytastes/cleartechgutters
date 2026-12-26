@@ -76,6 +76,18 @@
     heroActions.append(call, text);
   }
 
+  // Keep contact guidance next to the buttons and visible for direct quote links.
+  const quoteForm = document.querySelector('#quote-form');
+  function contactNote(byForm) {
+    const note = document.createElement('p');
+    const formLink = onHomepage ? '#quote' : '/#quote';
+    const formAction = byForm ? 'complete this form' : `<a href="${formLink}">fill out our quote form</a>`;
+    note.innerHTML = `<strong>For faster service, please <a href="sms:${PHONE_TEL}">text ${byForm ? PHONE_DISPLAY : 'us'}</a> or ${formAction}.</strong> We’re often on a job site and can’t always answer the phone.`;
+    return note;
+  }
+  if (heroActions) heroActions.after(contactNote(false));
+  if (quoteForm) quoteForm.before(contactNote(true));
+
   const faqContact = document.querySelector('.faq-heading p:last-of-type');
   if (faqContact && !faqContact.textContent.includes(PHONE_DISPLAY)) {
     faqContact.innerHTML = `Still have a question? Call or text <a href="tel:${PHONE_TEL}">${PHONE_DISPLAY}</a>, or email <a href="mailto:info@cleartechgutters.com">info@cleartechgutters.com</a>.`;
